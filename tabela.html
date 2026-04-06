@@ -1,0 +1,395 @@
+<!-- Declara que o documento usa HTML5 -->
+<!DOCTYPE html>
+
+<!-- Início do documento HTML com idioma português -->
+<html lang="pt-br">
+
+<head>
+
+<!-- Define o padr�o de caracteres (acentos e s�mbolos) -->
+<meta charset="UTF-8">
+
+<!-- Faz o site se adaptar a telas de celular -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- T�tulo da p�gina que aparece na aba do navegador -->
+<title>Loja Exemplo</title>
+
+<style>
+
+/* 
+Define estilo geral da p�gina
+body representa todo o conte�do vis�vel do site
+*/
+body{
+    font-family: Arial, Helvetica, sans-serif; /* Define a fonte usada */
+    background:#f4f6f9; /* Cor de fundo da p�gina */
+    margin:0; /* Remove margens externas padr�o do navegador */
+}
+
+
+/* -------------------------------
+ESTILO DO TOPO DO SITE
+--------------------------------*/
+
+.topo{
+    background:linear-gradient(135deg,#0f4c81,#3da5ff); 
+    /* Cria um fundo com degrad� */
+
+    color:white; /* Cor do texto */
+
+    padding:40px; /* Espa�amento interno */
+
+    text-align:center; /* Centraliza o texto */
+}
+
+
+/* Estilo do t�tulo principal */
+.topo h1{
+    margin:0; /* Remove margens padr�o */
+    font-size:32px; /* Tamanho da fonte */
+}
+
+
+/* Estilo do par�grafo de descri��o */
+.topo p{
+    margin-top:10px; /* Espa�o acima do par�grafo */
+    font-size:18px; /* Tamanho da fonte */
+}
+
+
+/* -------------------------------
+�REA CENTRAL DO SITE
+--------------------------------*/
+
+.container{
+
+    width:90%; /* largura ocupa 90% da tela */
+
+    max-width:1000px; 
+    /* largura m�xima para n�o ficar muito grande */
+
+    margin:40px auto; 
+    /* centraliza horizontalmente e cria espa�o vertical */
+
+}
+
+
+/* -------------------------------
+CAMPO DE BUSCA
+--------------------------------*/
+
+.busca{
+    margin-bottom:20px; /* espa�o abaixo */
+    text-align:right; /* campo alinhado � direita */
+}
+
+
+/* Estilo do campo de digita��o */
+.busca input{
+
+    padding:10px; /* espa�o interno */
+
+    width:250px; /* largura do campo */
+
+    border-radius:6px; /* cantos arredondados */
+
+    border:1px solid #ccc; /* borda cinza clara */
+
+}
+
+
+/* -------------------------------
+ESTILO DA TABELA
+--------------------------------*/
+
+table{
+
+    width:100%; /* tabela ocupa toda largura */
+
+    border-collapse:collapse; 
+    /* remove espa�os entre bordas */
+
+    background:white; /* fundo branco */
+
+    border-radius:8px; /* cantos arredondados */
+
+    overflow:hidden; /* evita quebra de layout */
+
+    box-shadow:0px 3px 10px rgba(0,0,0,0.1);
+    /* sombra suave */
+
+}
+
+
+/* Cabe�alho da tabela */
+th{
+
+    background:#2c3e50; /* fundo escuro */
+
+    color:white; /* texto branco */
+
+    padding:12px; /* espa�o interno */
+
+    text-align:left; /* alinhamento � esquerda */
+
+}
+
+
+/* C�lulas da tabela */
+td{
+
+    padding:12px; /* espa�o interno */
+
+    border-bottom:1px solid #eee; 
+    /* linha separando produtos */
+
+}
+
+
+/* Efeito ao passar o mouse */
+tr:hover{
+    background:#f9fbff;
+}
+
+
+/* -------------------------------
+IMAGEM DO PRODUTO
+--------------------------------*/
+
+.produto-img{
+
+    width:60px; /* largura da imagem */
+
+    border-radius:6px; /* cantos arredondados */
+
+}
+
+
+/* -------------------------------
+ESTILO DO VALOR DO PRODUTO
+--------------------------------*/
+
+.valor{
+
+    font-weight:bold; /* texto em negrito */
+
+    color:#2ecc71; /* verde destacando pre�o */
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- ===================================================
+TOPO DO SITE
+Apresenta��o da loja
+=================================================== -->
+
+<div class="topo">
+
+<!-- T�tulo principal -->
+<h1>Minha Loja Online</h1>
+
+<!-- Pequena descri��o -->
+<p>Confira abaixo nossos principais produtos com os melhores pre�os.</p>
+
+</div>
+
+
+
+<!-- ===================================================
+�REA PRINCIPAL DO SITE
+=================================================== -->
+
+<div class="container">
+
+
+<!-- Campo de busca -->
+<div class="busca">
+
+<!-- 
+Input para digitar texto
+onkeyup chama fun��o JavaScript ao digitar
+-->
+<input type="text" id="pesquisa" placeholder="Buscar produto..." onkeyup="buscarProduto()">
+
+</div>
+
+
+
+<!-- Tabela de produtos -->
+<table id="tabelaProdutos">
+
+
+<!-- Cabe�alho da tabela -->
+<thead>
+
+<tr>
+
+<th>Imagem</th>
+<th>Produto</th>
+<th>Valor</th>
+
+</tr>
+
+</thead>
+
+
+
+<!-- Corpo da tabela -->
+<tbody>
+
+
+<!-- Produto 1 -->
+<tr>
+
+<td>
+<img src="https://via.placeholder.com/60" class="produto-img">
+</td>
+
+<td>
+Notebook Ultra
+</td>
+
+<td class="valor">
+R$ 3.500,00
+</td>
+
+</tr>
+
+
+
+<!-- Produto 2 -->
+<tr>
+
+<td>
+<img src="https://via.placeholder.com/60" class="produto-img">
+</td>
+
+<td>
+Mouse Gamer
+</td>
+
+<td class="valor">
+R$ 120,00
+</td>
+
+</tr>
+
+
+
+<!-- Produto 3 -->
+<tr>
+
+<td>
+<img src="https://via.placeholder.com/60" class="produto-img">
+</td>
+
+<td>
+Teclado Mec�nico
+</td>
+
+<td class="valor">
+R$ 350,00
+</td>
+
+</tr>
+
+
+
+<!-- Produto 4 -->
+<tr>
+
+<td>
+<img src="https://via.placeholder.com/60" class="produto-img">
+</td>
+
+<td>
+Monitor 27"
+</td>
+
+<td class="valor">
+R$ 1.200,00
+</td>
+
+</tr>
+
+
+</tbody>
+
+</table>
+
+</div>
+
+
+
+<script>
+
+/*
+=============================================
+FUN��O DE BUSCA DE PRODUTO
+=============================================
+
+Esta fun��o permite filtrar produtos da tabela
+conforme o usu�rio digita no campo de busca
+*/
+
+function buscarProduto(){
+
+// pega o texto digitado no campo
+let input = document.getElementById("pesquisa").value.toLowerCase();
+
+
+// seleciona a tabela completa
+let tabela = document.getElementById("tabelaProdutos");
+
+
+// pega todas as linhas da tabela
+let linhas = tabela.getElementsByTagName("tr");
+
+
+// percorre todas as linhas da tabela
+for(let i=1;i<linhas.length;i++){
+
+
+// pega a segunda coluna (nome do produto)
+let coluna = linhas[i].getElementsByTagName("td")[1];
+
+
+// verifica se existe conte�do na coluna
+if(coluna){
+
+// pega o texto da c�lula
+let texto = coluna.textContent || coluna.innerText;
+
+
+// verifica se o texto cont�m o que foi digitado
+if(texto.toLowerCase().indexOf(input) > -1){
+
+// mostra a linha se encontrar o produto
+linhas[i].style.display="";
+
+}else{
+
+// esconde a linha se n�o encontrar
+linhas[i].style.display="none";
+
+}
+
+}
+
+}
+
+}
+
+</script>
+
+
+</body>
+
+</html>
